@@ -1,7 +1,24 @@
-
 # BrowserMob Proxy Client
 
-A library built to interact with  [browsermob-proxy][1]'s  REST Api. Browsermob proxy has not been updated in several years, it is unlikely that this library will see any substantial updates anytime soon
+> **This package is deprecated and no longer maintained.**
+> [browsermob-proxy][1] itself hasn't had a release since 2017, so 1.0.0 is the final release of this client.
+> It has **zero dependencies** and no known vulnerabilities, so it's safe to keep using if you still run BrowserMob.
+> For new projects, consider [Playwright's built-in HAR recording](https://playwright.dev/docs/mock#recording-a-har-file),
+> [Puppeteer](https://pptr.dev/), or [mitmproxy](https://mitmproxy.org/).
+>
+> Thanks to everyone who used it over the years. 🙏
+
+A library built to interact with [browsermob-proxy][1]'s REST API.
+
+### What's new in 1.0.0
+
+- Removed all runtime dependencies (`request`, `request-promise-native`, `lodash`), which clears every
+  known security advisory against this package. HTTP calls now use Node's built-in `fetch`.
+- **Requires Node.js 18+.**
+- The API is unchanged. Errors from non-2xx responses are still rejected with `name: 'StatusCodeError'`,
+  `statusCode` and `error` (the response body).
+- Partial `browserMob` config is now merged with defaults (e.g. `{ browserMob: { host: 'bmp' } }` keeps port 8080),
+  and clients no longer share config objects.
 
 ### Setup
 
@@ -17,8 +34,6 @@ const By = webdriver.By;
 const until = webdriver.until;
 const selProxy = require('selenium-webdriver/proxy');
 const bmpClient = require('browsermob-proxy-client').createClient();
-//need to require this or it looks for a globally installed chromedriver
-const chromedriver = require('chromedriver');
 
 async function runBmp() {
   await bmpClient.start();
@@ -160,20 +175,21 @@ starts a port to use
 
 ### Development
 
-### Testing
-1. Install dependencies `npm install`
+Tests run against a small fake of browsermob-proxy's REST API, so no Java is needed:
 
-2. Install and run [browsermob-proxy][1]
+    npm test
 
-       npm run install-browsermob
-       npm run start-browsermob
+To try it against the real thing:
 
-2. Run the tests
-
-       npm test
+    npm run install-browsermob
+    npm run start-browsermob
 
 
 
 [1]:  https://github.com/lightbody/browsermob-proxy
 
 
+
+### License
+
+MIT
