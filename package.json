@@ -22,7 +22,7 @@
   },
   "main": "./index.js",
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test test/*.test.js",
     "install-browsermob": "curl --location  https://github.com/lightbody/browsermob-proxy/releases/download/browsermob-proxy-2.1.4/browsermob-proxy-2.1.4-bin.zip > temp.zip;unzip temp.zip; rm temp.zip",
     "start-browsermob": "sh ./browsermob-proxy-2.1.4/bin/browsermob-proxy"
   },
