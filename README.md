@@ -189,3 +189,7 @@ To try it against the real thing:
 [1]:  https://github.com/lightbody/browsermob-proxy
 
 
+
+### License
+
+MIT
