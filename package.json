@@ -1,6 +1,6 @@
 {
   "name": "browsermob-proxy-client",
-  "description": "Javascript client for browsermob-proxy",
+  "description": "Javascript client for browsermob-proxy (no longer maintained)",
   "keywords": [
     "selenium",
     "test",
@@ -10,7 +10,7 @@
     "browsermob-proxy-client",
     "har"
   ],
-  "version": "0.1.2",
+  "version": "1.0.0",
   "homepage": "https://github.com/BenRuns/bmp-client",
   "author": "Ben Patterson <ben@benpatterson.io>",
   "repository": {
@@ -21,26 +21,16 @@
     "url": "https://github.com/BenRuns/bmp-client/issues"
   },
   "main": "./index.js",
-  "dependencies": {
-    "request": "^2.81.0",
-    "lodash": "^4.17.4",
-    "request-promise-native": "^1.0.3"
-  },
-  "devDependencies": {
-    "chai": "4.3.6",
-    "chromedriver": "110.0.0",
-    "ip": "1.1.8",
-    "mocha": "12.0.3",
-    "selenium-webdriver": "4.5.0"
-  },
   "scripts": {
-    "test": "mocha",
+    "test": "node --test test/",
     "install-browsermob": "curl --location  https://github.com/lightbody/browsermob-proxy/releases/download/browsermob-proxy-2.1.4/browsermob-proxy-2.1.4-bin.zip > temp.zip;unzip temp.zip; rm temp.zip",
     "start-browsermob": "sh ./browsermob-proxy-2.1.4/bin/browsermob-proxy"
   },
-  "jshintConfig": {
-    "esversion": 6,
-    "node": true,
-    "mocha": true
-  }
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "index.js",
+    "README.md"
+  ]
 }

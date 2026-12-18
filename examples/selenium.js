@@ -6,8 +6,6 @@ const By = webdriver.By;
 const until = webdriver.until;
 const selProxy = require('selenium-webdriver/proxy');
 const bmpClient = require('../index').createClient();
-//need to require this or it looks for a globally installed chromedriver
-const chromedriver = require('chromedriver');
 
 async function runBmp() {
   await bmpClient.start();
